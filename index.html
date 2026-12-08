@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Ragatech Digital — jasa pembuatan website, automation AI, potong video panjang jadi klip pendek, dan kelas Python, JavaScript, Excel, serta prompt video AI." />
+<link rel="icon" href="data:," />
+<title>Ragatech Digital — Website, Automation AI, Klip Video & Kelas Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7f3; --surface:#ffffff; --surface2:#eef1e8;
+    --ink:#101828; --muted:#525d6e; --line:#dde2d5;
+    --navy:#0b1220; --navy2:#131e33;
+    --accent:#4d7c0f; --lime:#a3e635; --lime-ink:#1a2e05;
+    --shadow:0 18px 44px rgba(16,24,40,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0f1a; --surface:#101827; --surface2:#16203a;
+      --ink:#eef2f7; --muted:#a7b2c4; --line:#22304d;
+      --navy:#0d1526; --navy2:#16223d;
+      --accent:#a3e635; --lime:#a3e635; --lime-ink:#1a2e05;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.18;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:18px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Sora",sans-serif;font-weight:800;font-size:1.05rem;min-height:44px}
+  .brand-mark{
+    width:34px;height:34px;border-radius:10px;background:var(--navy);color:var(--lime);
+    display:grid;place-items:center;font-size:1rem;flex:none;
+  }
+  .brand small{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:.66rem;color:var(--muted);letter-spacing:.04em}
+  .nav-links{display:flex;gap:4px;margin-left:auto}
+  .nav-links a{
+    text-decoration:none;font-weight:600;font-size:.92rem;color:var(--muted);
+    padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--surface2)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid transparent;
+    font-family:inherit;font-weight:700;font-size:.96rem;text-decoration:none;cursor:pointer;
+    transition:transform .15s ease,background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-lime{background:var(--lime);color:var(--lime-ink)}
+  .btn-lime:hover{background:#bef264}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{background:var(--surface2)}
+  .btn-nav{min-height:44px;padding:9px 18px;font-size:.9rem}
+  @media (max-width:760px){ .nav-links{display:none} .btn-nav{margin-left:auto} }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:56px 0 64px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;
+    font-size:.78rem;color:var(--accent);border:1px solid var(--line);background:var(--surface);
+    padding:6px 12px;border-radius:999px;margin-bottom:20px;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 30%,transparent)}
+  .hero h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:800}
+  .hero h1 .hl{color:var(--accent)}
+  .hero .lead{margin-top:18px;font-size:1.08rem;color:var(--muted);max-width:34rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--muted);font-size:.92rem;font-weight:600}
+  .hero-points span{display:inline-flex;align-items:center;gap:7px}
+  .hero-points svg{color:var(--accent);flex:none}
+
+  /* mockup */
+  .mock{position:relative}
+  .window{
+    background:var(--navy);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+    overflow:hidden;color:#e8eef7;
+  }
+  .window-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--navy2);border-bottom:1px solid rgba(255,255,255,.08)}
+  .window-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .window-bar .url{
+    margin-left:10px;font-family:"JetBrains Mono",monospace;font-size:.74rem;color:#9fb0c9;
+    background:rgba(255,255,255,.06);padding:4px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .window-body{padding:22px}
+  .mock-kicker{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.14em;color:var(--lime)}
+  .mock-title{font-family:"Sora",sans-serif;font-weight:800;font-size:1.5rem;line-height:1.2;margin-top:8px}
+  .mock-sub{color:#a7b2c4;font-size:.88rem;margin-top:8px}
+  .mock-btn{display:inline-block;margin-top:16px;background:var(--lime);color:var(--lime-ink);font-weight:700;font-size:.85rem;padding:9px 18px;border-radius:999px}
+  .mock-code{
+    margin-top:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+    border-radius:12px;padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:.78rem;line-height:1.75;overflow-x:auto;
+  }
+  .mock-code .k{color:#7dd3fc}.mock-code .s{color:var(--lime)}.mock-code .c{color:#7c8aa5}
+  .chip{
+    position:absolute;display:flex;align-items:center;gap:9px;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);
+    font-size:.84rem;font-weight:700;
+  }
+  .chip small{display:block;font-weight:500;color:var(--muted);font-size:.74rem}
+  .chip .ic{width:34px;height:34px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;color:var(--accent);flex:none}
+  .chip-a{top:-18px;right:14px}
+  .chip-b{bottom:-20px;left:10px}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:52px}
+    .hero{padding-top:36px}
+  }
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0}
+  .sec-head{max-width:42rem;margin-bottom:36px}
+  .sec-head .tag{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--accent);letter-spacing:.1em}
+  .sec-head h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;margin-top:8px}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:1.02rem}
+
+  /* services */
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .svc{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;display:flex;flex-direction:column;gap:14px;
+  }
+  .svc .ic{
+    width:52px;height:52px;border-radius:14px;background:var(--navy);color:var(--lime);
+    display:grid;place-items:center;
+  }
+  .svc h3{font-size:1.28rem;font-weight:700}
+  .svc>p{color:var(--muted)}
+  .svc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .svc li{display:flex;gap:9px;align-items:flex-start;font-size:.95rem}
+  .svc li svg{color:var(--accent);flex:none;margin-top:4px}
+  .svc .foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .svc .price-note{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted)}
+  .link-arrow{
+    font-weight:700;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+    min-height:44px;padding:8px 2px;background:none;border:none;font-family:inherit;font-size:.96rem;cursor:pointer;
+  }
+  .link-arrow:hover{text-decoration:underline}
+  @media (max-width:760px){ .svc-grid{grid-template-columns:1fr} }
+
+  /* class topics */
+  .topics{background:var(--navy);color:#e8eef7;border-radius:28px;padding:44px}
+  .topics .tag{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--lime);letter-spacing:.1em}
+  .topics h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;margin-top:8px}
+  .topics .sub{color:#a7b2c4;margin-top:12px;max-width:40rem}
+  .topic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+  .topic{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px}
+  .topic .mono{color:var(--lime);font-size:.8rem;font-weight:600}
+  .topic h3{font-size:1.08rem;margin-top:8px}
+  .topic p{color:#a7b2c4;font-size:.9rem;margin-top:6px}
+  .topics .cta-row{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .topics .cta-row span{color:#a7b2c4;font-size:.92rem}
+  @media (max-width:900px){ .topic-grid{grid-template-columns:repeat(2,1fr)} .topics{padding:30px 22px} }
+  @media (max-width:480px){ .topic-grid{grid-template-columns:1fr} }
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+  .step{padding:24px 4px 0;border-top:2px solid var(--line);position:relative}
+  .step::before{
+    counter-increment:step;content:"0" counter(step);
+    font-family:"JetBrains Mono",monospace;font-weight:600;font-size:.85rem;color:var(--accent);
+    position:absolute;top:-14px;left:0;background:var(--bg);padding-right:12px;
+  }
+  .step h3{font-size:1.08rem;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.94rem}
+  @media (max-width:900px){ .steps{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .steps{grid-template-columns:1fr} }
+
+  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+  .trust .t{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .trust h3{font-size:1.05rem;display:flex;align-items:center;gap:10px}
+  .trust h3 svg{color:var(--accent);flex:none}
+  .trust p{color:var(--muted);font-size:.94rem;margin-top:8px}
+  @media (max-width:820px){ .trust{grid-template-columns:1fr} }
+
+  /* works */
+  .works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .work{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;text-decoration:none;display:flex;flex-direction:column;gap:10px;
+    transition:border-color .15s ease,transform .15s ease;
+  }
+  .work:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .work .kind{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--accent);letter-spacing:.08em}
+  .work h3{font-size:1.2rem}
+  .work p{color:var(--muted);font-size:.94rem}
+  .work .url{margin-top:auto;padding-top:10px;font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--accent);display:flex;align-items:center;gap:6px;word-break:break-all}
+  @media (max-width:900px){ .works{grid-template-columns:1fr} }
+
+  /* FAQ */
+  .faq{max-width:780px}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    font-family:"Sora",sans-serif;font-weight:600;font-size:1.02rem;padding:20px 4px;min-height:56px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{color:var(--accent);flex:none;transition:transform .2s ease}
+  .faq details[open] summary .plus{transform:rotate(45deg)}
+  .faq .a{color:var(--muted);padding:0 4px 22px;max-width:44rem}
+
+  /* order */
+  .order-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+  .order-info h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800}
+  .order-info>p{color:var(--muted);margin-top:14px;max-width:30rem}
+  .contact-card{
+    margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+    display:grid;gap:14px;
+  }
+  .contact-card .row{display:flex;gap:12px;align-items:center}
+  .contact-card .ic{width:42px;height:42px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;color:var(--accent);flex:none}
+  .contact-card small{display:block;color:var(--muted);font-size:.8rem}
+  .contact-card strong{font-size:1rem}
+  form.order{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;box-shadow:var(--shadow);display:grid;gap:16px;
+  }
+  form.order label{font-weight:700;font-size:.92rem;display:grid;gap:8px}
+  form.order input,form.order select,form.order textarea{
+    font-family:inherit;font-size:1rem;color:var(--ink);background:var(--bg);
+    border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px;width:100%;
+  }
+  form.order textarea{min-height:110px;resize:vertical}
+  form.order input:focus,form.order select:focus,form.order textarea:focus{
+    outline:2px solid var(--accent);outline-offset:1px;border-color:transparent;
+  }
+  form.order .hint{color:var(--muted);font-size:.86rem;text-align:center}
+  @media (max-width:900px){ .order-grid{grid-template-columns:1fr} }
+
+  footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--muted);font-size:.92rem}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  footer .mono{font-size:.82rem}
+
+  .wa-float{
+    position:fixed;right:18px;z-index:60;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;gap:9px;background:#22c55e;color:#06280f;
+    font-weight:800;text-decoration:none;padding:14px 20px;border-radius:999px;min-height:52px;
+    box-shadow:0 14px 34px rgba(34,197,94,.4);
+  }
+  .wa-float:hover{background:#4ade80}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#atas" aria-label="Ragatech Digital">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>Ragatech Digital<small>rd.ragatech.asia</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#kelas">Kelas</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#karya">Karya</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-lime btn-nav" href="https://wa.me/6289633918645?text=Halo%20Ragatech%20Digital%2C%20saya%20mau%20konsultasi%20dulu." target="_blank" rel="noopener">Chat WhatsApp</a>
+  </div>
+</header>
+
+<main id="atas">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Website · AI · Video · Kelas Digital</span>
+        <h1>Bisnis dan ide kamu, <span class="hl">naik kelas</span> secara digital.</h1>
+        <p class="lead">Ragatech Digital membantu kamu membuat website yang rapi dan cepat, automation AI yang menghemat waktu, klip video pendek yang siap viral, sampai belajar Python, JavaScript, Excel, dan prompt video AI — semua dibimbing langsung, tanpa ribet.</p>
+        <div class="hero-cta">
+          <a class="btn btn-lime" href="#order">Mulai Konsultasi Gratis</a>
+          <a class="btn btn-ghost" href="#layanan">Lihat Layanan</a>
+        </div>
+        <div class="hero-points">
+          <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Konsultasi awal gratis</span>
+          <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Estimasi jelas di depan</span>
+          <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Update progres berkala</span>
+        </div>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="window">
+          <div class="window-bar">
+            <i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i>
+            <span class="url">rd.ragatech.asia</span>
+          </div>
+          <div class="window-body">
+            <div class="mock-kicker">RAGATECH DIGITAL</div>
+            <div class="mock-title">Website, AI &amp; video<br>dalam satu studio.</div>
+            <p class="mock-sub">Dari landing page usaha sampai automation dan klip konten — dikerjakan rapi, siap pakai.</p>
+            <span class="mock-btn">Mulai Sekarang</span>
+            <div class="mock-code"><span class="c">// automation yang bekerja untukmu</span><br><span class="k">const</span> hasil = <span class="k">await</span> ai.<span class="s">otomatiskan</span>(bisnisKamu);<br><span class="c">// → hemat waktu, tiap hari</span></div>
+          </div>
+        </div>
+        <div class="chip chip-a">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+          <span>Klip Video Pendek<small>Reels · TikTok · Shorts</small></span>
+        </div>
+        <div class="chip chip-b">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+          <span>Kelas Python &amp; JavaScript<small>Dari nol sampai bisa</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYANAN -->
+  <section id="layanan">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">LAYANAN</span>
+        <h2>Empat layanan, satu tujuan: kerja kamu jadi lebih ringan.</h2>
+        <p>Pilih yang kamu butuhkan, atau konsultasikan dulu — kami bantu carikan solusi yang paling pas dan masuk akal untuk kebutuhanmu.</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".6" fill="currentColor"/></svg></span>
+          <h3>Pembuatan Website</h3>
+          <p>Website usaha, landing page, company profile, sampai katalog produk — tampil profesional, cepat dibuka, dan enak dilihat di HP maupun komputer.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Desain modern &amp; responsif di semua perangkat</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tombol order langsung ke WhatsApp</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dibantu pasang domain &amp; hosting sampai online</li>
+          </ul>
+          <div class="foot">
+            <span class="price-note">harga menyesuaikan kebutuhan</span>
+            <button class="link-arrow" type="button" data-service="Pembuatan Website">Pesan layanan ini →</button>
+          </div>
+        </article>
+
+        <article class="svc">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><rect x="5" y="8" width="14" height="11" rx="3"/><circle cx="9.5" cy="13.5" r="1" fill="currentColor"/><circle cx="14.5" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></span>
+          <h3>Automation AI</h3>
+          <p>Pekerjaan berulang yang makan waktu? Biar AI dan sistem otomatis yang mengerjakannya — kamu fokus ke hal yang lebih penting.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Balas chat &amp; follow-up pelanggan otomatis</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Olah data, laporan, dan konten dibantu AI</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Alur kerja disesuaikan dengan bisnismu</li>
+          </ul>
+          <div class="foot">
+            <span class="price-note">konsultasi dulu, gratis</span>
+            <button class="link-arrow" type="button" data-service="Automation AI">Pesan layanan ini →</button>
+          </div>
+        </article>
+
+        <article class="svc">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19"/><path d="M8.1 16.1 20 5"/></svg></span>
+          <h3>Klip Video Pendek</h3>
+          <p>Punya video panjang — podcast, webinar, live, ceramah? Kami potong jadi klip-klip pendek yang menarik untuk Reels, TikTok, dan YouTube Shorts.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dipilihkan momen paling menarik &amp; hook kuat</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Subtitle rapi, format vertikal 9:16 siap upload</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Bisa paket rutin untuk konten tiap minggu</li>
+          </ul>
+          <div class="foot">
+            <span class="price-note">per klip / paket bulanan</span>
+            <button class="link-arrow" type="button" data-service="Klip Video Pendek">Pesan layanan ini →</button>
+          </div>
+        </article>
+
+        <article class="svc">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
+          <h3>Kelas &amp; Mentoring</h3>
+          <p>Belajar skill digital dengan bimbingan langsung, bahasa santai, dan praktik nyata — cocok untuk pemula yang mau mulai dari nol.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Python &amp; JavaScript untuk pemula</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Excel untuk kerja &amp; bisnis sehari-hari</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Prompt video AI yang hasilnya sinematik</li>
+          </ul>
+          <div class="foot">
+            <span class="price-note">privat / kelompok kecil</span>
+            <button class="link-arrow" type="button" data-service="Kelas & Mentoring">Pesan layanan ini →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KELAS -->
+  <section id="kelas" style="padding-top:8px">
+    <div class="wrap">
+      <div class="topics">
+        <span class="tag">KELAS &amp; MENTORING</span>
+        <h2>Belajar skill yang kepakai, dibimbing sampai bisa.</h2>
+        <p class="sub">Materi disusun bertahap dari dasar, banyak praktik, dan bisa tanya sepuasnya. Jadwal fleksibel mengikuti waktu kamu.</p>
+        <div class="topic-grid">
+          <div class="topic">
+            <span class="mono">01</span>
+            <h3>Python</h3>
+            <p>Dasar pemrograman, automation sederhana, sampai olah data — fondasi paling dicari di dunia kerja digital.</p>
+          </div>
+          <div class="topic">
+            <span class="mono">02</span>
+            <h3>JavaScript</h3>
+            <p>Bahasa di balik website modern. Belajar logika, DOM, dan bikin halaman web yang interaktif.</p>
+          </div>
+          <div class="topic">
+            <span class="mono">03</span>
+            <h3>Excel</h3>
+            <p>Rumus, pivot, dan laporan rapi untuk administrasi, keuangan, dan bisnis — tanpa pusing.</p>
+          </div>
+          <div class="topic">
+            <span class="mono">04</span>
+            <h3>Prompt Video AI</h3>
+            <p>Cara menulis prompt yang menghasilkan video AI sinematik dan konsisten untuk kontenmu.</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-lime" href="https://wa.me/6289633918645?text=Halo%20Ragatech%20Digital%2C%20saya%20mau%20tanya-tanya%20soal%20kelas." target="_blank" rel="noopener">Tanya Jadwal Kelas</a>
+          <span>Belum tahu mulai dari mana? Konsultasi gratis, kami bantu pilihkan.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA -->
+  <section id="cara-kerja">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">CARA KERJA</span>
+        <h2>Jelas dari awal, tenang sampai selesai.</h2>
+        <p>Order dari jauh pun aman — semua proses bisa dipantau lewat WhatsApp, tanpa harus ketemu langsung.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Konsultasi</h3>
+          <p>Ceritakan kebutuhanmu lewat WhatsApp. Kami dengarkan dulu, baru kasih saran yang jujur — gratis, tanpa kewajiban.</p>
+        </div>
+        <div class="step">
+          <h3>Rencana &amp; Estimasi</h3>
+          <p>Kamu terima rencana pengerjaan dan estimasi biaya yang jelas di depan. Tidak ada biaya siluman di tengah jalan.</p>
+        </div>
+        <div class="step">
+          <h3>Pengerjaan</h3>
+          <p>Proses dikerjakan bertahap dengan update progres berkala, jadi kamu selalu tahu sampai mana hasilnya.</p>
+        </div>
+        <div class="step">
+          <h3>Serah Terima</h3>
+          <p>Hasil akhir diserahkan rapi beserta panduan pakainya. Ada yang kurang pas? Revisi sesuai kesepakatan awal.</p>
+        </div>
+      </div>
+
+      <div class="trust">
+        <div class="t">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg>Transparan</h3>
+          <p>Scope, estimasi, dan timeline disepakati sebelum mulai. Pembayaran bertahap mengikuti progres pekerjaan.</p>
+        </div>
+        <div class="t">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>Komunikasi Enak</h3>
+          <p>Bahasa santai, respons jelas. Kamu ngobrol langsung dengan yang mengerjakan, bukan dilempar-lempar.</p>
+        </div>
+        <div class="t">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 12.5H11L9.5 22 19 10.5h-6.5L13 2z"/></svg>Siap Pakai</h3>
+          <p>Bukan cuma jadi — hasil akhirnya siap digunakan, lengkap dengan panduan singkat biar kamu mandiri.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KARYA -->
+  <section id="karya" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">KARYA PILIHAN</span>
+        <h2>Sudah terbukti jalan, bukan sekadar janji.</h2>
+        <p>Beberapa karya yang dibangun dan dirawat di bawah Ragatech — silakan dibuka dan dilihat sendiri hasilnya.</p>
+      </div>
+      <div class="works">
+        <a class="work" href="https://queentailor.ragatech.asia" target="_blank" rel="noopener">
+          <span class="kind">WEBSITE USAHA</span>
+          <h3>Queen Tailor</h3>
+          <p>Website jasa jahit lengkap dengan katalog layanan, daftar harga, dan order langsung ke WhatsApp — membantu usaha rumahan tampil sekelas butik.</p>
+          <span class="url">queentailor.ragatech.asia <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+        </a>
+        <a class="work" href="https://pot.ragatech.asia" target="_blank" rel="noopener">
+          <span class="kind">GAME &amp; WEB APP</span>
+          <h3>POT — Proof of Play</h3>
+          <p>Game mining berbasis Telegram Mini App dan jaringan TON, lengkap dengan sistem rig, wallet, dan leaderboard yang berjalan live.</p>
+          <span class="url">pot.ragatech.asia <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+        </a>
+        <a class="work" href="https://rd.ragatech.asia" target="_blank" rel="noopener">
+          <span class="kind">STUDIO DIGITAL</span>
+          <h3>Ragatech Digital</h3>
+          <p>Website yang sedang kamu buka ini — etalase layanan website, automation AI, klip video, dan kelas digital Ragatech.</p>
+          <span class="url">rd.ragatech.asia <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2>Sering ditanyakan</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Berapa biayanya?<svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p class="a">Tergantung kebutuhan — website sederhana tentu beda dengan automation yang kompleks. Ceritakan dulu kebutuhanmu lewat WhatsApp, kami beri estimasi yang jelas sebelum pengerjaan dimulai. Konsultasinya gratis dan tanpa kewajiban.</p>
+        </details>
+        <details>
+          <summary>Berapa lama pengerjaannya?<svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p class="a">Landing page umumnya selesai dalam hitungan hari, website yang lebih besar dan automation menyesuaikan kompleksitasnya. Timeline disepakati di awal dan progresnya kami update berkala.</p>
+        </details>
+        <details>
+          <summary>Saya gaptek, bisa dibantu dari nol?<svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p class="a">Bisa banget. Justru itu gunanya kami — kamu cukup ceritakan tujuanmu dengan bahasa sehari-hari, urusan teknisnya biar kami yang bereskan, termasuk panduan pakai setelah selesai.</p>
+        </details>
+        <details>
+          <summary>Kelasnya online atau tatap muka?<svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p class="a">Utamanya online, jadi bisa diikuti dari mana saja dengan jadwal yang fleksibel. Materi bertahap, banyak praktik, dan bebas bertanya selama sesi berlangsung.</p>
+        </details>
+        <details>
+          <summary>Video saya formatnya macam-macam, bisa?<svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p class="a">Bisa. Kirim link atau file video panjangmu — podcast, webinar, live streaming, rekaman ceramah — nanti kami pilihkan momen terbaiknya dan jadikan klip vertikal siap upload ke Reels, TikTok, atau Shorts.</p>
+        </details>
+        <details>
+          <summary>Kalau hasilnya kurang sesuai, bagaimana?<svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p class="a">Ada revisi sesuai kesepakatan di awal. Karena scope dan arah desain dibahas sebelum pengerjaan, hasil akhir biasanya tinggal poles sedikit saja.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order" style="padding-top:8px">
+    <div class="wrap order-grid">
+      <div class="order-info">
+        <span class="tag mono" style="font-size:.78rem;color:var(--accent);letter-spacing:.1em">MULAI SEKARANG</span>
+        <h2 style="margin-top:8px">Ceritakan kebutuhanmu, kami balas dengan solusi.</h2>
+        <p>Isi form singkat ini — pesanmu akan diteruskan langsung ke WhatsApp Ragatech Digital. Atau chat langsung juga boleh, santai saja.</p>
+        <div class="contact-card">
+          <div class="row">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+            <div><small>WhatsApp</small><strong>0896-3391-8645</strong></div>
+          </div>
+          <div class="row">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span>
+            <div><small>Website</small><strong>rd.ragatech.asia</strong></div>
+          </div>
+          <div class="row">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <div><small>Layanan</small><strong>Online, untuk seluruh Indonesia</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="order" id="orderForm">
+        <label>Nama kamu
+          <input type="text" id="fNama" placeholder="cth. Budi" autocomplete="name">
+        </label>
+        <label>Layanan yang dibutuhkan
+          <select id="fLayanan">
+            <option>Pembuatan Website</option>
+            <option>Automation AI</option>
+            <option>Klip Video Pendek</option>
+            <option>Kelas &amp; Mentoring</option>
+            <option>Lainnya / belum tahu, mau konsultasi dulu</option>
+          </select>
+        </label>
+        <label>Ceritakan kebutuhanmu
+          <textarea id="fPesan" placeholder="cth. Saya punya usaha kuliner, mau dibuatkan website katalog menu dengan tombol order WhatsApp…"></textarea>
+        </label>
+        <button class="btn btn-lime" type="submit" style="width:100%">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 22a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A10 10 0 1 1 12 22zm0-21.8C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.7 11.7 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg>
+          Kirim via WhatsApp
+        </button>
+        <p class="hint">Tombol ini membuka WhatsApp dengan pesan yang sudah terisi. Tinggal tekan kirim.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <span><strong style="color:var(--ink)">Ragatech Digital</strong> — website, automation AI, klip video &amp; kelas digital.</span>
+    <span class="mono">rd.ragatech.asia · WA 0896-3391-8645</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6289633918645?text=Halo%20Ragatech%20Digital%2C%20saya%20mau%20tanya-tanya%20dulu." target="_blank" rel="noopener" aria-label="Chat WhatsApp Ragatech Digital">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 22a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A10 10 0 1 1 12 22zm0-21.8C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.7 11.7 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg>
+  Chat WA
+</a>
+
+<script>
+  var WA = "6289633918645";
+
+  // Service cards -> prefill the order form and scroll to it
+  document.querySelectorAll("[data-service]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sel = document.getElementById("fLayanan");
+      sel.value = btn.getAttribute("data-service");
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+      setTimeout(function () { document.getElementById("fNama").focus({ preventScroll: true }); }, 600);
+    });
+  });
+
+  // Order form -> WhatsApp deep link
+  document.getElementById("orderForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nama = document.getElementById("fNama").value.trim();
+    var layanan = document.getElementById("fLayanan").value;
+    var pesan = document.getElementById("fPesan").value.trim();
+    var lines = ["Halo Ragatech Digital,"];
+    if (nama) lines.push("Saya " + nama + ".");
+    lines.push("Saya tertarik dengan layanan: " + layanan + ".");
+    if (pesan) lines.push("", "Kebutuhan saya:", pesan);
+    lines.push("", "Mohon info langkah selanjutnya. Terima kasih.");
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+  });
+</script>
+</body>
+</html>
