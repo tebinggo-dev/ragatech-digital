@@ -210,6 +210,47 @@
   .work .url{margin-top:auto;padding-top:10px;font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--accent);display:flex;align-items:center;gap:6px;word-break:break-all}
   @media (max-width:900px){ .works{grid-template-columns:1fr} }
 
+  /* tips bisnis / loss leader */
+  .ll-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .ll-story{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .ll-story h3{font-size:1.35rem;font-weight:800}
+  .ll-story>p{color:var(--muted);margin-top:12px}
+  .ll-story>p strong{color:var(--ink)}
+  .ll-ledger{margin-top:22px;border-top:1px solid var(--line)}
+  .ll-ledger div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .ll-ledger span{color:var(--muted)}
+  .ll-ledger b{font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap}
+  .ll-ledger .neg b{color:#dc2626}
+  .ll-ledger .total b{color:var(--accent);font-size:1.05rem}
+  @media (prefers-color-scheme: dark){ .ll-ledger .neg b{color:#f87171} }
+  .ll-note{margin-top:16px;background:var(--surface2);border-radius:12px;padding:14px 16px;font-size:.92rem;color:var(--muted)}
+  .ll-note strong{color:var(--ink)}
+  .ll-credit{margin-top:18px;font-size:.9rem;color:var(--muted)}
+  .ll-calc{background:var(--navy);color:#e8eef7;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .ll-calc h3{font-size:1.35rem;font-weight:800}
+  .ll-calc>p{color:#a7b2c4;margin-top:10px;font-size:.95rem}
+  .ll-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .ll-fields label{font-weight:700;font-size:.86rem;display:grid;gap:7px;color:#cbd5e1}
+  .ll-fields input{
+    font-family:"JetBrains Mono",monospace;font-size:1rem;color:#e8eef7;width:100%;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+    border-radius:12px;padding:12px 14px;min-height:50px;
+  }
+  .ll-fields input:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:transparent}
+  .ll-result{margin-top:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px}
+  .ll-result div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:.94rem}
+  .ll-result span{color:#a7b2c4}
+  .ll-result b{font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap}
+  .ll-result .grand{border-top:1px solid rgba(255,255,255,.14);margin-top:8px;padding-top:14px;align-items:baseline}
+  .ll-result .grand span{color:#e8eef7;font-weight:700}
+  .ll-result .grand b{font-size:1.35rem;color:var(--lime)}
+  .ll-result .grand.loss b{color:#f87171}
+  .ll-verdict{margin-top:12px;font-size:.92rem;color:#cbd5e1}
+  .ll-calc .btn{width:100%;margin-top:18px}
+  .ll-calc .wa-note{text-align:center;color:#a7b2c4;font-size:.85rem;margin-top:10px}
+  @media (max-width:900px){ .ll-grid{grid-template-columns:1fr} }
+  @media (max-width:480px){ .ll-fields{grid-template-columns:1fr} .ll-story,.ll-calc{padding:22px} }
+
   /* FAQ */
   .faq{max-width:780px}
   .faq details{border-bottom:1px solid var(--line)}
@@ -279,6 +320,7 @@
       <a href="#kelas">Kelas</a>
       <a href="#cara-kerja">Cara Kerja</a>
       <a href="#karya">Karya</a>
+      <a href="#tips-bisnis">Tips Bisnis</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-lime btn-nav" href="mailto:cs-rd@ragatech.asia?subject=Bantuan%20Ragatech%20Digital" aria-label="Bantuan — kirim email ke cs-rd@ragatech.asia">
@@ -519,6 +561,63 @@
     </div>
   </section>
 
+  <!-- TIPS BISNIS / STUDI KASUS -->
+  <section id="tips-bisnis" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">TIPS BISNIS · STUDI KASUS</span>
+        <h2>Rugi di es teh, untung di soto: strategi <em>loss leader</em>.</h2>
+        <p>Kadang produk yang sengaja dijual rugi justru jadi magnet pelanggan. Ini contoh nyatanya — lalu coba hitung pakai angka usahamu sendiri.</p>
+      </div>
+
+      <div class="ll-grid">
+        <article class="ll-story">
+          <h3>SOTO MAS ARAH: es teh Rp2.000 yang menarik 30 pelanggan baru per hari</h3>
+          <p>Warung soto ini menjual es teh seharga <strong>Rp2.000</strong>, padahal modalnya <strong>Rp2.500</strong> per gelas — rugi <strong>Rp500</strong> setiap gelas. Kedengarannya boncos, tapi harga murah itu menarik <strong>30 pelanggan baru per hari</strong> yang sekalian makan. Dari makanan, profitnya <strong>Rp5.000</strong> per orang, jadi setelah dikurangi rugi teh, tetap untung bersih <strong>Rp4.500 per orang</strong>.</p>
+          <div class="ll-ledger">
+            <div><span>Modal es teh per gelas</span><b>Rp2.500</b></div>
+            <div><span>Harga jual es teh</span><b>Rp2.000</b></div>
+            <div class="neg"><span>Rugi per gelas</span><b>−Rp500</b></div>
+            <div><span>Profit makanan per orang</span><b>Rp5.000</b></div>
+            <div><span>Untung bersih per orang</span><b>Rp4.500</b></div>
+            <div><span>Pelanggan baru per hari</span><b>30 orang</b></div>
+            <div class="total"><span>Total untung bersih per hari</span><b>Rp135.000</b></div>
+          </div>
+          <p class="ll-note"><strong>Syaratnya penting:</strong> harga Rp2.000 hanya untuk yang makan. Kalau cuma beli teh tanpa makan, harganya normal — supaya yang datang memang pelanggan makanan, bukan pemburu teh murah saja.</p>
+          <p class="ll-credit">Studi kasus ini terinspirasi dari Reel <strong>Arah Umkm</strong>. <a class="link-arrow" href="https://www.facebook.com/reel/1832836674601687/" target="_blank" rel="noopener" style="min-height:0;padding:0">Lihat Reel aslinya →</a></p>
+        </article>
+
+        <div class="ll-calc">
+          <h3>Kalkulator Loss Leader</h3>
+          <p>Ganti angka di bawah dengan angka usahamu — hasil rugi/untung per hari langsung terhitung. Angka awalnya memakai contoh soto di samping.</p>
+          <div class="ll-fields">
+            <label>Modal produk pancingan (Rp)
+              <input type="number" id="llModal" value="2500" min="0" step="100" inputmode="numeric">
+            </label>
+            <label>Harga jualnya (Rp)
+              <input type="number" id="llHarga" value="2000" min="0" step="100" inputmode="numeric">
+            </label>
+            <label>Profit produk utama per orang (Rp)
+              <input type="number" id="llProfit" value="5000" min="0" step="500" inputmode="numeric">
+            </label>
+            <label>Pelanggan tambahan per hari
+              <input type="number" id="llPelanggan" value="30" min="0" step="1" inputmode="numeric">
+            </label>
+          </div>
+          <div class="ll-result" aria-live="polite">
+            <div><span id="llLabelSelisih">Rugi per produk pancingan</span><b id="llSelisih">−Rp500</b></div>
+            <div><span>Untung bersih per orang</span><b id="llPerOrang">Rp4.500</b></div>
+            <div><span>Perkiraan per bulan (30 hari)</span><b id="llPerBulan">Rp4.050.000</b></div>
+            <div class="grand" id="llGrandRow"><span id="llLabelTotal">Untung bersih per hari</span><b id="llTotal">Rp135.000</b></div>
+          </div>
+          <p class="ll-verdict" id="llVerdict">Strategi ini untung: rugi kecil di produk pancingan tertutup profit produk utama.</p>
+          <a class="btn btn-lime" id="llWa" href="https://wa.me/6289633918645?text=Halo%20Ragatech%20Digital%2C%20saya%20baru%20coba%20Kalkulator%20Loss%20Leader%20di%20website.%20Mau%20dibuatkan%20sistem%20seperti%20ini%20untuk%20usaha%20saya." target="_blank" rel="noopener">Mau dibuatkan sistem seperti ini? Chat WA</a>
+          <p class="wa-note">Kalkulator, katalog, sampai tombol order — bisa kami buatkan untuk usahamu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq" style="padding-top:8px">
     <div class="wrap">
@@ -646,6 +745,56 @@
     lines.push("", "Mohon info langkah selanjutnya. Terima kasih.");
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
   });
+
+  // Loss leader calculator
+  (function () {
+    var ids = ["llModal", "llHarga", "llProfit", "llPelanggan"];
+    function val(id) {
+      var n = parseFloat(document.getElementById(id).value);
+      return isNaN(n) || n < 0 ? 0 : n;
+    }
+    function rp(n) {
+      var s = Math.round(Math.abs(n)).toLocaleString("id-ID");
+      return (n < 0 ? "−Rp" : "Rp") + s;
+    }
+    function hitung() {
+      var modal = val("llModal"), harga = val("llHarga"),
+          profit = val("llProfit"), pelanggan = val("llPelanggan");
+      var selisih = harga - modal;          // negative = rugi per produk pancingan
+      var perOrang = profit + selisih;
+      var total = perOrang * pelanggan;
+      document.getElementById("llLabelSelisih").textContent =
+        selisih < 0 ? "Rugi per produk pancingan" : "Margin per produk pancingan";
+      document.getElementById("llSelisih").textContent = rp(selisih);
+      document.getElementById("llPerOrang").textContent = rp(perOrang);
+      document.getElementById("llPerBulan").textContent = rp(total * 30);
+      document.getElementById("llLabelTotal").textContent =
+        total < 0 ? "Rugi bersih per hari" : "Untung bersih per hari";
+      document.getElementById("llTotal").textContent = rp(total);
+      document.getElementById("llGrandRow").classList.toggle("loss", total < 0);
+      var verdict = document.getElementById("llVerdict");
+      if (pelanggan === 0) {
+        verdict.textContent = "Isi jumlah pelanggan tambahan per hari untuk melihat hasilnya.";
+      } else if (total > 0) {
+        verdict.textContent = "Strategi ini untung: rugi kecil di produk pancingan tertutup profit produk utama. Pastikan harga promo hanya untuk yang beli produk utama.";
+      } else if (total === 0) {
+        verdict.textContent = "Hasilnya impas — belum untung, belum rugi. Coba naikkan profit produk utama atau kurangi rugi produk pancingannya.";
+      } else {
+        verdict.textContent = "Hati-hati, strategi ini masih rugi. Kurangi selisih modal–harga, atau pastikan profit produk utama lebih besar dari rugi per orang.";
+      }
+      var msg = "Halo Ragatech Digital, saya baru coba Kalkulator Loss Leader di website. " +
+        "Modal Rp" + modal.toLocaleString("id-ID") + ", harga jual Rp" + harga.toLocaleString("id-ID") +
+        ", profit produk utama Rp" + profit.toLocaleString("id-ID") +
+        ", pelanggan tambahan " + pelanggan + "/hari, hasilnya " + rp(total) + "/hari. " +
+        "Mau dibuatkan sistem seperti ini untuk usaha saya.";
+      document.getElementById("llWa").href =
+        "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    }
+    ids.forEach(function (id) {
+      document.getElementById(id).addEventListener("input", hitung);
+    });
+    hitung();
+  })();
 </script>
 </body>
 </html>
